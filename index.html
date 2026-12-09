@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Férias sem Telas · 40 dias de atividades até a volta às aulas</title>
-<meta name="description" content="40 atividades para imprimir, uma por dia, com calendário para marcar o progresso. Para crianças de 4 a 8 anos. R$ 14,90.">
+<meta name="description" content="40 atividades para imprimir, uma por dia, com calendário para marcar o progresso. Para crianças de 4 a 8 anos. R$ 14,90 + R$ 0,99 de taxa.">
 <meta property="og:title" content="Férias sem Telas · 40 dias de atividades">
 <meta property="og:description" content="Uma atividade por dia, pronta para imprimir, do começo das férias até a volta às aulas.">
 <meta property="og:image" content="img/novas-p1.webp">
@@ -218,6 +218,11 @@ var MOSTRAR_TAXA = true;
 
 (function(){
   if (MOSTRAR_TAXA) document.getElementById('fee').textContent = 'R$ 14,90 + R$ 0,99 de taxa da plataforma = R$ 15,89 · Pix ou cartão';
+  if (MOSTRAR_TAXA) document.querySelectorAll('a.checkout').forEach(function(a){
+    var sm = a.querySelector('small');
+    if (sm) { sm.textContent = '+ R$ 0,99 de taxa · PDF no e-mail na hora'; }
+    else if (a.textContent.indexOf('R$ 14,90') > -1) { a.textContent = a.textContent.replace('R$ 14,90', 'R$ 14,90 + R$ 0,99 de taxa'); }
+  });
   if (!CHECKOUT_URL) return;
   var keep = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
   var q = new URLSearchParams(location.search), out = new URL(CHECKOUT_URL);
